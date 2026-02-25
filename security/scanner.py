@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import base64
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from models.schemas import ScanResult
 from config import settings
@@ -241,7 +241,7 @@ class PromptScanner:
                 # Only flag if decoded bytes look like readable text
                 decoded.decode("utf-8")
                 return True
-            except Exception:
+            except Exception:  # noqa: S112
                 continue
         return False
 

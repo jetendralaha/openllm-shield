@@ -1,7 +1,7 @@
 """Application configuration loaded from environment variables."""
 
-from pydantic_settings import BaseSettings
 from pydantic import Field
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     )
 
     # ── Server ─────────────────────────────────────────────────────────
-    host: str = Field(default="0.0.0.0", description="Bind host.")
+    host: str = Field(default="0.0.0.0", description="Bind host.")  # nosec S104
     port: int = Field(default=8000, description="Bind port.")
     log_level: str = Field(default="INFO", description="Logging level.")
 

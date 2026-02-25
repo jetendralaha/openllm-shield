@@ -8,18 +8,19 @@ from __future__ import annotations
 
 from unittest.mock import AsyncMock, patch
 
-import pytest
 import httpx
+import pytest
 from fastapi.responses import JSONResponse
+
+from fastapi.testclient import TestClient
 
 from main import app
 
 
 @pytest.fixture()
 def client():
-    """Synchronous test client using httpx ASGI transport."""
-    transport = httpx.ASGITransport(app=app)
-    with httpx.Client(transport=transport, base_url="http://test") as c:
+    """Synchronous test client using FastAPI's TestClient."""
+    with TestClient(app) as c:
         yield c
 
 
@@ -101,10 +102,7 @@ class TestChatCompletions:
         # The forward_request should have been called with extra_headers
         if mock_forward.called:
             call_kwargs = mock_forward.call_args
-            extra_headers = call_kwargs.kwargs.get("extra_headers") or (
-                call_kwargs.args[1] if len(call_kwargs.args) > 1 else None
-            )
-            # Just verify the request was either forwarded or blocked
+            # Verify the request was either forwarded or blocked
             assert resp.status_code in (200, 403)
 
     def test_invalid_body_rejected(self, client: httpx.Client):

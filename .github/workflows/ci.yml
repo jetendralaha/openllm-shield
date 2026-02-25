@@ -57,10 +57,10 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install -r requirements.txt
-          pip install mypy types-redis
+          pip install -r requirements-dev.txt
 
       - name: Run mypy
-        run: mypy main.py config.py security/ gateway/ models/ --ignore-missing-imports
+        run: mypy . --ignore-missing-imports
 
   # ── 3. Test ───────────────────────────────────────────────────────────
   test:

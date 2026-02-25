@@ -14,9 +14,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from config import settings
+from gateway.proxy import close_client, forward_request
 from models.schemas import BlockedResponse, ChatCompletionRequest, ScanResult
 from security.scanner import scanner
-from gateway.proxy import forward_request, close_client
 
 # ── Logging ────────────────────────────────────────────────────────────
 
