@@ -13,7 +13,6 @@ from dataclasses import dataclass
 from config import settings
 from models.schemas import ScanResult
 
-
 # ── Pattern registry ───────────────────────────────────────────────────
 
 

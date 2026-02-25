@@ -12,7 +12,6 @@ from models.schemas import (
     ScanResult,
 )
 
-
 # ── ChatMessage ────────────────────────────────────────────────────────
 
 
