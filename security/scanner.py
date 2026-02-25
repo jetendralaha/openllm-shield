@@ -10,8 +10,8 @@ import base64
 import re
 from dataclasses import dataclass
 
-from models.schemas import ScanResult
 from config import settings
+from models.schemas import ScanResult
 
 
 # ── Pattern registry ───────────────────────────────────────────────────
@@ -175,7 +175,7 @@ _BASE64_PATTERN = re.compile(
 )
 _BASE64_SCORE = 30
 
-# Unicode smuggling: invisible characters, zero-width joiners, homoglyphs (ATLAS AML.T0056)
+# Unicode smuggling detection (ATLAS AML.T0056)
 _UNICODE_SMUGGLING_PATTERN = re.compile(
     r"[\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064"
     r"\ufeff\u00ad\u034f\u2028\u2029\u202a-\u202e\u2066-\u2069]{3,}",

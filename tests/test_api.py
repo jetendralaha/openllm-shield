@@ -101,7 +101,6 @@ class TestChatCompletions:
 
         # The forward_request should have been called with extra_headers
         if mock_forward.called:
-            call_kwargs = mock_forward.call_args
             # Verify the request was either forwarded or blocked
             assert resp.status_code in (200, 403)
 

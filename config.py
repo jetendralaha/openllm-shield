@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     )
 
     # ── Server ─────────────────────────────────────────────────────────
-    host: str = Field(default="0.0.0.0", description="Bind host.")  # nosec S104
+    host: str = Field(default="0.0.0.0", description="Bind host.")  # noqa: S104
     port: int = Field(default=8000, description="Bind port.")
     log_level: str = Field(default="INFO", description="Logging level.")
 
