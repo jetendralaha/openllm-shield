@@ -27,19 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Ruff Lint
+        uses: astral-sh/ruff-action@v1
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
+          args: check . --output-format=github
 
-      - name: Install Ruff
-        run: pip install ruff
-
-      - name: Run Ruff linter
-        run: ruff check . --output-format=github
-
-      - name: Run Ruff formatter check
-        run: ruff format --check .
+      - name: Ruff Format Check
+        uses: astral-sh/ruff-action@v1
+        with:
+          args: format --check .
 
   # ── 2. Type Check ────────────────────────────────────────────────────
   type-check:
