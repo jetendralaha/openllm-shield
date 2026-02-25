@@ -11,7 +11,6 @@ from unittest.mock import AsyncMock, patch
 import httpx
 import pytest
 from fastapi.responses import JSONResponse
-
 from fastapi.testclient import TestClient
 
 from main import app

@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import BaseModel, Field
+from typing import Literal
 
 
 # ── Incoming chat-completion request (OpenAI-compatible) ───────────────
